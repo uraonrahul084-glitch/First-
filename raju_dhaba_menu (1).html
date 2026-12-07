@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17110d">
+<title>Raju Dhaba | Digital Menu</title>
+<style>
+:root{--bg:#17110d;--panel:#241a14;--gold:#f2b544;--cream:#fff4df;--muted:#c7b7a3;--red:#a93620}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:38px 18px 30px;text-align:center;background:radial-gradient(ellipse at top,#573019 0%,#24170f 48%,#17110d 100%);border-bottom:1px solid #634326}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border:2px solid var(--gold);border-radius:50%;font-size:30px;color:var(--gold);margin-bottom:12px}
+h1{margin:0;color:var(--gold);font-family:Georgia,serif;font-size:clamp(34px,8vw,52px);letter-spacing:2px}
+.tag{margin:8px 0 0;color:#f5d9aa;letter-spacing:3px;font-size:11px;font-weight:700}
+.intro{max-width:680px;margin:16px auto 0;color:var(--muted);font-size:14px}
+main{max-width:1050px;margin:auto;padding:25px 16px 45px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 18px}
+h2{font-family:Georgia,serif;color:var(--gold);font-size:27px;margin:0}
+.count{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input{flex:1;min-width:190px;background:#2b2018;border:1px solid #5d4632;color:var(--cream);padding:13px 15px;border-radius:12px;font-size:14px;outline:none}
+input:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #60472e;background:transparent;color:var(--cream);border-radius:30px;padding:10px 15px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--gold);color:#24170d;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{overflow:hidden;background:var(--panel);border:1px solid #4a3524;border-radius:17px;box-shadow:0 10px 25px #0003}
+.food-photo{width:100%;height:190px;object-fit:cover;display:block;background:#38271b}
+.details{padding:14px 15px 16px}
+.food-name{font-size:17px;font-weight:750;margin:0 0 12px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:22px;font-weight:800;color:var(--gold)}
+.order{background:var(--red);color:white;text-decoration:none;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:700}
+.order:hover{background:#c84a2d}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center}
+.qrbox{margin-top:34px;padding:22px;border:1px solid #61472d;border-radius:16px;background:linear-gradient(130deg,#2d2017,#1d1510);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.qrbox h3{color:var(--gold);margin:0 0 7px;font-family:Georgia,serif;font-size:22px}
+.qrbox p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+#qr{width:112px;height:112px;background:white;padding:7px;border-radius:8px;display:none}
+.qr-note{font-size:11px!important;margin-top:8px!important}
+footer{text-align:center;border-top:1px solid #493522;padding:22px 12px;color:#a9947d;font-size:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.food-photo{height:210px}.qrbox{align-items:flex-start}.section-head{align-items:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">🍽</div>
+  <h1>RAJU DHABA</h1>
+  <p class="tag">GOOD FOOD · GREAT TASTE</p>
+  <p class="intro">Welcome! Explore our menu and enjoy your favourites.</p>
+</header>
+<main>
+  <div class="section-head">
+    <h2>Our Menu</h2><span class="count" id="count">4 delicious items</span>
+  </div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search dishes..." aria-label="Search menu">
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="main">Main course</button>
+      <button class="filter" data-filter="starter">Starters</button>
+      <button class="filter" data-filter="dessert">Desserts</button>
+    </div>
+  </div>
+  <section class="grid" id="menu">
+    <article class="card" data-category="main" data-name="butter chicken">
+      <img class="food-photo" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85" alt="Butter chicken curry" loading="lazy">
+      <div class="details"><h3 class="food-name">Butter Chicken</h3><div class="bottom"><span class="price">₹360</span><a class="order" href="https://wa.me/919801604048?text=Hello%20Raju%20Dhaba%2C%20I%20would%20like%20to%20order%20Butter%20Chicken%20-%20%E2%82%B9360" target="_blank" rel="noopener">ORDER NOW</a></div></div>
+    </article>
+    <article class="card" data-category="main" data-name="hyderabadi biryani">
+      <img class="food-photo" src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=85" alt="Hyderabadi biryani" loading="lazy">
+      <div class="details"><h3 class="food-name">Hyderabadi Biryani</h3><div class="bottom"><span class="price">₹300</span><a class="order" href="https://wa.me/919801604048?text=Hello%20Raju%20Dhaba%2C%20I%20would%20like%20to%20order%20Hyderabadi%20Biryani%20-%20%E2%82%B9300" target="_blank" rel="noopener">ORDER NOW</a></div></div>
+    </article>
+    <article class="card" data-category="starter" data-name="paneer tikka">
+      <img class="food-photo" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85" alt="Paneer tikka" loading="lazy">
+      <div class="details"><h3 class="food-name">Paneer Tikka</h3><div class="bottom"><span class="price">₹240</span><a class="order" href="https://wa.me/919801604048?text=Hello%20Raju%20Dhaba%2C%20I%20would%20like%20to%20order%20Paneer%20Tikka%20-%20%E2%82%B9240" target="_blank" rel="noopener">ORDER NOW</a></div></div>
+    </article>
+    <article class="card" data-category="dessert" data-name="gulab jamun">
+      <img class="food-photo" src="https://images.unsplash.com/photo-1666190092159-3a5f4b4f4a6b?auto=format&fit=crop&w=900&q=85" alt="Gulab jamun dessert" loading="lazy">
+      <div class="details"><h3 class="food-name">Gulab Jamun</h3><div class="bottom"><span class="price">₹190</span><a class="order" href="https://wa.me/919801604048?text=Hello%20Raju%20Dhaba%2C%20I%20would%20like%20to%20order%20Gulab%20Jamun%20-%20%E2%82%B9190" target="_blank" rel="noopener">ORDER NOW</a></div></div>
+    </article>
+  </section>
+  <p class="empty" id="empty">No dishes found. Try another search.</p>
+  <section class="qrbox">
+    <div><h3>Scan. Explore. Enjoy.</h3><p>Scan this QR code to open the Raju Dhaba digital menu.</p><p class="qr-note" id="qrnote">The QR code appears automatically after this page is published online.</p></div>
+    <img id="qr" alt="QR code for Raju Dhaba menu">
+  </section>
+</main>
+<footer>Thank you for visiting <strong>RAJU DHABA</strong> ❤️</footer>
+<script>
+const cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), buttons=[...document.querySelectorAll('.filter')];
+let category='all';
+function update(){
+ const term=search.value.trim().toLowerCase();let shown=0;
+ cards.forEach(card=>{const ok=(category==='all'||card.dataset.category===category)&&card.dataset.name.includes(term);card.style.display=ok?'':'none';if(ok)shown++});
+ document.getElementById('count').textContent=shown+' delicious item'+(shown===1?'':'s');
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+search.addEventListener('input',update);
+buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));update()}));
+if(location.protocol==='https:'||location.protocol==='http:'){
+ const qr=document.getElementById('qr');qr.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href);qr.style.display='block';document.getElementById('qrnote').textContent='Scan this code with your phone camera.';
+}
+</script>
+</body>
+</html>
